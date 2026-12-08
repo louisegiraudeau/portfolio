@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Louise Giraudeau – Communication, événementiel, gestion de projets</title>
+  <link rel="icon" href="assets/favicon.svg?v=2" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+  <meta name="theme-color" content="#ff7d0a" />
+  <link rel="canonical" href="https://louisegiraudeau.github.io/portfolio/" />
+  <meta name="description" content="Louise Giraudeau : de la communication en agence aux aventures à l’autre bout du monde. À propos, parcours et contact." />
+  <!-- Aperçu lors d'un partage (LinkedIn, WhatsApp, Messenger…).
+       og:image et og:url sont des adresses complètes : à modifier si l'adresse du site change. -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="fr_FR" />
+  <meta property="og:site_name" content="Louise Giraudeau" />
+  <meta property="og:title" content="Louise Giraudeau – Communication, événementiel, gestion de projets" />
+  <meta property="og:description" content="De la communication en agence aux aventures à l’autre bout du monde. Découvrez mon parcours et faisons connaissance." />
+  <meta property="og:url" content="https://louisegiraudeau.github.io/portfolio/" />
+  <meta property="og:image" content="https://louisegiraudeau.github.io/portfolio/assets/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Louise Giraudeau – Communication, événementiel, gestion de projets" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,800;1,900&family=Caveat:wght@600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css?v=45" />
+</head>
+<body data-page="home">
+
+  <!-- Loader -->
+  <div class="loader" id="loader">
+    <div class="loader__bar"><span id="loaderFill"></span></div>
+  </div>
+
+  <!-- Navigation : menu au-dessus du prénom (grand sur l'accueil, réduit ailleurs) -->
+  <header class="nav" id="nav">
+    <nav class="nav__menu" aria-label="menu">
+      <a href="#/about" class="nav__link" data-route="about"><span class="nav__txt" data-i18n="nav.about"></span></a>
+      <a href="#/parcours" class="nav__link" data-route="parcours"><span class="nav__txt" data-i18n="nav.parcours"></span></a>
+      <a href="#/about/contact" class="nav__link" data-route="contact"><span class="nav__txt" data-i18n="nav.contact"></span></a>
+    </nav>
+    <a href="#/" class="nav__logo" aria-label="Louise Giraudeau – accueil">
+      <span class="logo" id="logo"></span>
+    </a>
+  </header>
+
+  <button class="fs-btn" id="fsBtn" aria-label="Plein écran">
+    <i></i><i></i><i></i><i></i>
+  </button>
+
+  <!-- Contenu des pages -->
+  <main id="app"></main>
+
+  <!-- Transition "stickers" -->
+  <div class="stickers" id="stickers" aria-hidden="true"></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
+
+  <script src="js/content.js?v=45"></script>
+  <script src="js/art.js?v=45"></script>
+  <script src="js/fx.js?v=45"></script>
+  <script src="js/gl.js?v=45"></script>
+  <script src="js/pages/home.js?v=45"></script>
+  <script src="js/pages/parcours.js?v=45"></script>
+  <script src="js/pages/about.js?v=45"></script>
+  <script src="js/pages/legal.js?v=45"></script>
+  <script src="js/main.js?v=45"></script>
+</body>
+</html>
