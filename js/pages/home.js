@@ -201,7 +201,7 @@
       return gsap.timeline()
         .to(root.querySelectorAll('.home__ctas, .home__badge, .home__legal'), { autoAlpha: 0, scale: 0.6, duration: 0.3 }, 0)
         .to(root.querySelectorAll('.hphoto__drag'), { y: -innerHeight * 1.2, rotation: () => gsap.utils.random(-60, 60), duration: 0.9, ease: 'power3.in', stagger: 0.05, overwrite: true }, 0)
-        .to(stage, { scale: 2.2, duration: 1.1, ease: 'expo.in' }, 0)
+        .to(stage, { scale: 2.2, duration: 1.1, ease: 'expo.in', force3D: false }, 0)
         .to(root.querySelector('.home__clouds'), { yPercent: 80, duration: 0.8, ease: 'power3.in' }, 0)
         .to(root, { backgroundColor: '#ff8a1c', duration: 0.3 }, 0.8)
         .to(stage, { autoAlpha: 0, duration: 0.3 }, 0.85)

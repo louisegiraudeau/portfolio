@@ -120,6 +120,12 @@ a:hover > .roll .roll__a, a:hover > .roll .roll__b, button:hover > .roll .roll__
 .stickers.is-active { pointer-events: all; }
 .sticker { position: absolute; }
 .sticker svg { width: 100%; height: auto; overflow: visible; }
+/* contour crème (copie épaissie) et ombre portée (copie décalée), nets à toutes les tailles */
+.stk-b *, .stk-s * { stroke-width: 22px; stroke-linejoin: round; stroke-linecap: round; }
+.stk-b * { fill: var(--cream); stroke: var(--cream); }
+.stk-s { opacity: .22; }
+.stk-s * { fill: #000; stroke: #000; }
+.stk-b image, .stk-s image { display: none; }
 
 /* =========================================================
    ACCUEIL
@@ -253,7 +259,7 @@ a:hover > .roll .roll__a, a:hover > .roll .roll__b, button:hover > .roll .roll__
 .big { font-weight: 900; font-size: clamp(42px, 6.4vw, 108px); line-height: .95; letter-spacing: -.03em; }
 .wline { display: block; }
 .w { display: inline-block; overflow: hidden; vertical-align: top; padding: 0 .02em .1em; margin-bottom: -.1em; }
-.w__in { display: inline-block; will-change: transform; }
+.w__in { display: inline-block; }
 
 .dots { position: fixed; right: 14px; top: 50%; transform: translateY(-50%); z-index: 45; display: flex; flex-direction: column; gap: 9px; align-items: center; color: var(--ink); transition: color .4s; }
 .dots button { position: relative; width: 9px; height: 9px; }

@@ -67,17 +67,13 @@
     </svg>`;
   }
 
-  /* ---------- Stickers (transition entre pages) ---------- */
-  const stickerFilter = `<filter id="stk" x="-20%" y="-20%" width="140%" height="140%">
-      <feMorphology in="SourceAlpha" operator="dilate" radius="7" result="d"/>
-      <feFlood flood-color="${CREAM}"/><feComposite in2="d" operator="in" result="o"/>
-      <feDropShadow dx="0" dy="4" stdDeviation="3" flood-color="#000" flood-opacity=".25"/>
-      <feMerge><feMergeNode in="o"/><feMergeNode in="SourceGraphic"/></feMerge></filter>`;
-
+  /* ---------- Stickers (transition entre pages) ----------
+     Contour crème et ombre dessinés avec des copies de la forme (classes .stk-s / .stk-b en CSS)
+     plutôt qu'avec un filtre SVG : Safari calcule ces filtres en basse résolution, d'où un rendu flou. */
   function sticker(i) {
     // le portrait reste réservé à l'accueil et à la partie « facettes », la photo du parachute au parachute
     const keys = Object.keys(FF.photos).filter((k) => k !== 'portrait' && k !== 'parachute');
-    const f = (inner) => `<g filter="url(#stk)">${inner}</g>`;
+    const f = (inner) => `<g class="stk-s" transform="translate(0 5)">${inner}</g><g class="stk-b">${inner}</g><g>${inner}</g>`;
     const word = (txt, fill, size = 86, style = '') => f(`<text x="0" y="30" text-anchor="middle" font-family="Libre Franklin" font-weight="900" ${style} font-size="${size}" fill="${fill}" letter-spacing="-4">${txt}</text>`);
     const pill = (txt, bg, size = 60) => f(`<rect x="-140" y="-58" width="280" height="116" rx="58" fill="${bg}" stroke="${INK}" stroke-width="5"/><text x="0" y="${size * 0.32}" text-anchor="middle" font-family="Caveat" font-weight="600" font-size="${size}" fill="${INK}">${txt}</text>`);
     const photo = (k, rot = 0) => f(`<g transform="rotate(${rot})"><rect x="-110" y="-130" width="220" height="250" fill="#fff" stroke="${INK}" stroke-width="4"/><image href="${FF.photos[k].thumb}" x="-96" y="-116" width="192" height="192" preserveAspectRatio="xMidYMid slice"/></g>`);
@@ -102,7 +98,7 @@
       () => f(`<circle r="100" fill="#ffd23f" stroke="${INK}" stroke-width="5"/><circle cx="-34" cy="-24" r="11" fill="${INK}"/><circle cx="34" cy="-24" r="11" fill="${INK}"/><path d="M-52 22 Q0 80 52 22" fill="none" stroke="${INK}" stroke-width="9" stroke-linecap="round"/>`),
     ];
     const k = kinds[i % kinds.length]();
-    return `<svg viewBox="-170 -150 340 300" overflow="visible"><defs>${stickerFilter}</defs>${k}</svg>`;
+    return `<svg viewBox="-170 -150 340 300" overflow="visible">${k}</svg>`;
   }
 
   /* ---------- Parachute avec une photo accrochée ---------- */

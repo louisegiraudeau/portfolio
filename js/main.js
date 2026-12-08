@@ -70,17 +70,18 @@
   function stickersIn() {
     const els = buildStickers();
     stickersEl.classList.add('is-active');
-    gsap.set(els, { xPercent: -50, yPercent: -50, scale: 0, rotation: () => gsap.utils.random(-60, 60) });
+    // transformations 2D (force3D: false) : Safari redessine les stickers à chaque image au lieu d'étirer une image floue
+    gsap.set(els, { xPercent: -50, yPercent: -50, scale: 0, rotation: () => gsap.utils.random(-60, 60), force3D: false });
     return gsap.to(els, {
       scale: 1, rotation: () => gsap.utils.random(-25, 25),
-      duration: 0.38, ease: 'back.out(2)', stagger: { amount: 0.55, from: 'random' },
+      duration: 0.38, ease: 'back.out(2)', stagger: { amount: 0.55, from: 'random' }, force3D: false,
     }).then();
   }
   function stickersOut() {
     const els = [...stickersEl.children];
     return gsap.to(els, {
       scale: 0, rotation: () => gsap.utils.random(-90, 90),
-      duration: 0.3, ease: 'back.in(2)', stagger: { amount: 0.45, from: 'random' },
+      duration: 0.3, ease: 'back.in(2)', stagger: { amount: 0.45, from: 'random' }, force3D: false,
     }).then(() => { stickersEl.classList.remove('is-active'); stickersEl.innerHTML = ''; });
   }
 
