@@ -24,7 +24,7 @@ FF.aboutPhotos = ['fauteuil', 'coucher', 'arcenciel', 'pin', 'source', 'lac', 'f
 /* Liens */
 FF.links = {
   linkedin: 'https://www.linkedin.com/in/louise-giraudeau-57a694185',
-  cv: 'assets/cv-louise-giraudeau.pdf?v=2',
+  cv: 'assets/cv-louise-giraudeau.pdf?v=3',
 };
 // formulaire de contact : les messages passent par Formspree, qui les envoie par e-mail à Louise
 FF.form = 'https://formspree.io/f/meakoyel';
