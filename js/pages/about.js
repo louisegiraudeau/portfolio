@@ -461,8 +461,10 @@
         if (!res.ok) throw new Error(res.status);
         form.reset();
         say('form.sent', 'ok');
+        FF.track('contact-envoye');
       } catch (err) {
         say('form.error', 'error');
+        FF.track('contact-erreur');
       } finally {
         send.disabled = false;
       }

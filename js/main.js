@@ -112,10 +112,19 @@
     const root = app.firstElementChild;
     applyI18n(root);
     setActive(route);
+    trackRoute(route);
     current = { name: route.name, page, cleanup: page.mount(root, route, { from, instant }) };
     ScrollTrigger.refresh();
     // la page peut se placer tout de suite (ex. lien direct vers une section), encore cachée par la transition
     current.page.afterRender?.(route);
+  }
+
+  // page vue pour la mesure d'audience (chemin lisible + titre)
+  const TITLES = { home: 'Accueil', about: 'À propos', parcours: 'Mon parcours', legal: 'Mentions légales' };
+  function trackRoute(route) {
+    if (route.name === 'about' && route.section === 'contact') return FF.trackView('/about/contact', 'Contact');
+    if (route.name === 'parcours' && route.id) return; // le chapitre ouvert est signalé par la page elle-même
+    FF.trackView(route.name === 'home' ? '/' : '/' + route.name, TITLES[route.name]);
   }
 
   function setActive(route) {
@@ -131,6 +140,7 @@
     if (current && current.name === route.name && current.page.goTo) {
       current.page.goTo(route);
       setActive(route);
+      trackRoute(route);
       return;
     }
     busy = true;

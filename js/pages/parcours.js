@@ -139,6 +139,7 @@
       function fill(i) {
         mi = i;
         const ch = chs[i];
+        FF.trackView(`/parcours/${i + 1}`, `${ch.year} ${ch.title}`);
         mbody.innerHTML = `
           <header class="pmodal__head" style="--c:${ch.cover.bg};--d:${ch.cover.disc}">
             <span class="pmodal__num">chapitre ${String(i + 1).padStart(2, '0')}</span>
@@ -174,6 +175,7 @@
       function closeModal() {
         if (!open) return;
         open = false;
+        FF.trackView('/parcours', 'Mon parcours');
         modal.setAttribute('aria-hidden', 'true');
         gsap.timeline({ onComplete: () => modal.classList.remove('is-open') })
           .to(card, { y: 60, scale: 0.9, rotation: 3, autoAlpha: 0, duration: 0.35, ease: 'power3.in' }, 0)
