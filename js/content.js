@@ -148,7 +148,7 @@ FF.parcours = [
     colors: ['#ffd23f', '#ff7a1c'],
     cover: { bg: '#171717', disc: '#ffd23f', ink: '#fff4ea', motif: 'stars' },
     photos: [],
-    text: "Prêt à écrire la suite de mon histoire ensemble ?",
+    text: "Pour ce nouveau chapitre, j’aimerais rejoindre une équipe dynamique et évoluer sur des projets de communication, d’événementiel et de gestion de projets qui mêlent réflexion stratégique, création, coordination et déploiement sur le terrain.\n\nDe l’attractivité territoriale à la culture, en passant par l’art, le tourisme, la mode, la beauté, le design, l’habitat ou encore l’innovation, nombreux sont les univers qui éveillent ma curiosité.\n\nJ’aime découvrir de nouveaux environnements, apprendre rapidement et développer de nouvelles compétences. Je ne crains pas de m’aventurer dans des domaines que je ne maîtrise pas encore, bien au contraire !\n\nPlus qu’un secteur en particulier, je recherche des projets stimulants, de belles rencontres et un environnement dans lequel je pourrai apprendre, proposer, créer et m’épanouir.\n\nAlors, prêt à écrire la suite de mon histoire ensemble ?",
     cta: { label: 'Contactez-moi', href: '#/about/contact' },
   },
 ];
